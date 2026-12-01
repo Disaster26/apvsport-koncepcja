@@ -31,7 +31,7 @@
     if(nav){var bs=nav.querySelectorAll('button');
       bs.forEach(function(b){b.addEventListener('click',function(){tor.scrollBy({left:step()*(+b.dataset.k),behavior:'smooth'})})});
       function upd(){bs[0].disabled=tor.scrollLeft<4;bs[1].disabled=tor.scrollLeft+tor.clientWidth>=tor.scrollWidth-4;nav.style.visibility=tor.scrollWidth<=tor.clientWidth+2?'hidden':''}
-      tor.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);naWidoku(tor,upd);
+      tor.addEventListener('scroll',upd,{passive:true});naWidoku(tor,function(){upd();addEventListener('resize',upd)});
     }
   });
   /* koszyk - tylko element wygladu podgladu */
