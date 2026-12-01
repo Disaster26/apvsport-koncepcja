@@ -1,4 +1,5 @@
 (function(){
+  function naWidoku(el,fn){if(!('IntersectionObserver' in window))return fn();var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();fn()}},{rootMargin:'400px 0px'});o.observe(el)}
   var top=document.getElementById('top'),bg=document.getElementById('burger');
   function zamknij(){top.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.setAttribute('aria-label','Otwórz menu')}
   bg.addEventListener('click',function(){var o=top.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu')});
@@ -30,7 +31,7 @@
     if(nav){var bs=nav.querySelectorAll('button');
       bs.forEach(function(b){b.addEventListener('click',function(){tor.scrollBy({left:step()*(+b.dataset.k),behavior:'smooth'})})});
       function upd(){bs[0].disabled=tor.scrollLeft<4;bs[1].disabled=tor.scrollLeft+tor.clientWidth>=tor.scrollWidth-4;nav.style.visibility=tor.scrollWidth<=tor.clientWidth+2?'hidden':''}
-      tor.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+      tor.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);naWidoku(tor,upd);
     }
   });
   /* koszyk - tylko element wygladu podgladu */

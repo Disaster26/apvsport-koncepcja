@@ -12,6 +12,10 @@
 <link rel="preload" as="image" href="film/bieznie-hero-v6.webp" media="(min-width:761px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/b800-italic-r.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/b400-normal-r.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/b400-normal-pl.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/b500-normal-r.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/b500-normal-pl.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/b800-italic-pl.woff2" crossorigin>
 <style>
 @font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/b400-normal-r.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2192}
 @font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/b400-normal-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
@@ -286,7 +290,7 @@ form .btn{justify-self:start}
 .lb .p::before,.lb .n::before{content:"";display:block;margin:auto;width:16px;height:16px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(135deg)}
 .lb .n::before{transform:rotate(-45deg)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+main>section:not(.hero),footer{content-visibility:auto;contain-intrinsic-size:auto 900px}</style>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -318,7 +322,7 @@ form .btn{justify-self:start}
   </div>
   <div class="scena">
     <svg class="luk" viewBox="0 0 1600 520" preserveAspectRatio="none" aria-hidden="true"><path d="M0 520C380 300 900 96 1600 18 1050 150 560 340 250 520Z"/></svg>
-    <div class="ekr"><video autoplay muted loop playsinline width="1600" height="900" aria-label="Bieżnia APVsport APV8000 w działaniu: ekran dotykowy, pokrętło sterujące, pas biegowy" preload="metadata" poster="film/bieznie-hero-v6.webp"><source src="film/bieznie-hero-v6-720.webm" type="video/webm" media="(max-width:760px)"><source src="film/bieznie-hero-v6-720.mp4" type="video/mp4" media="(max-width:760px)"><source src="film/bieznie-hero-v6.webm" type="video/webm"><source src="film/bieznie-hero-v6.mp4" type="video/mp4"></video><script>if(matchMedia("(max-width:760px)").matches)document.currentScript.previousElementSibling.poster="film/bieznie-hero-v6-720.webp"</script></div>
+    <div class="ekr"><video data-po autoplay muted loop playsinline width="1600" height="900" aria-label="Bieżnia APVsport APV8000 w działaniu: ekran dotykowy, pokrętło sterujące, pas biegowy" preload="metadata" data-poster="film/bieznie-hero-v6"><source data-src="film/bieznie-hero-v6-720.webm" type="video/webm" media="(max-width:760px)"><source data-src="film/bieznie-hero-v6-720.mp4" type="video/mp4" media="(max-width:760px)"><source data-src="film/bieznie-hero-v6.webm" type="video/webm"><source data-src="film/bieznie-hero-v6.mp4" type="video/mp4"></video><script>(function(v){v.poster=v.getAttribute("data-poster")+(matchMedia("(max-width:760px)").matches?"-720":"")+".webp"})(document.currentScript.previousElementSibling)</script></div>
     <ul class="cechy"><li><b>Ekran dotykowy Android</b> menu po polsku</li><li><b>Silnik 6 KM</b> 10 KM szczytowo</li><li><b>Pas 145 x 58 cm</b> nachylenie 0-20%</li><li><b>Do 180 kg</b> 1-25 km/h</li></ul>
   </div>
 </section>
@@ -356,7 +360,7 @@ form .btn{justify-self:start}
 <section class="zrodlo" id="firma">
   <div class="wrap">
     <figure>
-      <video autoplay muted loop playsinline preload="none" poster="film/hala-bieznie-v2.webp" width="1600" height="900" data-leniwy aria-label="Produkcja i pakowanie bieżni APVsport"><source data-src="film/hala-bieznie-v2.mp4" type="video/mp4"></video>
+      <video autoplay muted loop playsinline preload="none" data-lposter="film/hala-bieznie-v2.webp" width="1600" height="900" data-leniwy aria-label="Produkcja i pakowanie bieżni APVsport"><source data-src="film/hala-bieznie-v2.mp4" type="video/mp4"></video>
       <figcaption>Montaż, kontrola i pakowanie bieżni APVsport. Każda trafia do kartonu z naszym logo, gotowa do bezpiecznej wysyłki.</figcaption>
     </figure>
     <div>
@@ -454,8 +458,8 @@ form .btn{justify-self:start}
 
 <div class="mob" id="mob"><a class="t" href="tel:+48660489335">Zadzwoń</a><a class="btn" href="#apv8000">Zobacz bieżnie</a></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie"><button class="x" type="button" aria-label="Zamknij">×</button><button class="p" type="button" aria-label="Poprzednie zdjęcie"></button><img alt=""><p></p><button class="n" type="button" aria-label="Następne zdjęcie"></button></div>
-<script src="app.js" defer></script>
-<script src="film.js" defer></script>
-<script src="wa.js" data-firma="APVsport" data-kolor="#16181b" defer></script>
+<script src="app.js?v=0112p" defer></script>
+<script src="film.js?v=0112p" defer></script>
+<script src="wa.js?v=0112p" data-firma="APVsport" data-kolor="#16181b" defer></script>
 </body>
 </html>
